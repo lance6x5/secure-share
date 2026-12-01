@@ -67,7 +67,7 @@ META  { k: "t"|"f", n?: file name, m?: MIME type, e?: expiry ms, c: created ms }
 - The fragment is read into memory and replaced with `#/open` straight away, so the secret doesn't stay on screen. It may remain in browser history.
 - Feedback links only pre-fill the app version, the view name and the browser, never message content.
 - **Build checks** (`scripts/check-dist.mjs`) fail the build if the CSP is missing or different, a script is inline or from elsewhere, a style attribute appears, the footer/feedback/version is missing, or a bundle uses `sendBeacon`, `XMLHttpRequest`, `WebSocket` or `EventSource`. A unit test also checks that no source file calls `fetch` or imports an npm package at runtime.
-- **Leak check (headless Chrome):** a scripted run seals and opens key, password and file links while recording every request through the DevTools protocol (URL, headers, post data) and Chrome's NetLog (wire-level request lines, headers and bytes sent). In the local run of the source, no request contained the fragment, the key, the ciphertext, the password or the plaintext, and none went to another origin.
+- **Verified on the live site (2026-12-01) with headless Chrome:** a scripted run seals and opens key, password and file links while recording every request through the DevTools protocol (URL, headers, post data) and Chrome's NetLog (wire-level request lines, headers and bytes sent). On https://lance6x5.github.io/secure-share/, no request contained the fragment, the key, the ciphertext, the password or the plaintext, and none went to another origin.
 
 ## Local development
 
