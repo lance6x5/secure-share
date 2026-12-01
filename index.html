@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Sealed: share secrets with encrypted links</title>
+    <meta name="description" content="Share a password, Wi-Fi key or private note with an encrypted link. Encryption happens in your browser and the key never reaches a server. Plus password, hash, Base64, UUID and TOTP tools." />
+    <meta name="author" content="Silverlight DevTech" />
+    <meta name="copyright" content="© 2026 Silverlight DevTech" />
+    <meta name="theme-color" content="#0b6b66" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1615" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sealed: secrets, sealed in the link" />
+    <meta property="og:description" content="Encrypted links for passwords and private notes, made in your browser. No server, no sign-up, no tracking." />
+    <meta property="og:url" content="https://lance6x5.github.io/secure-share/" />
+    <meta property="og:image" content="https://lance6x5.github.io/secure-share/icon-512.png" />
+    <link rel="canonical" href="https://lance6x5.github.io/secure-share/" />
+    <link rel="icon" href="/secure-share/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/secure-share/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#/" aria-label="Sealed home">
+          <img src="/secure-share/logo-mark.svg" alt="" width="36" height="36" />
+          <span class="brand-text"><span class="brand-name">Sealed</span><span class="brand-tagline">Secrets, sealed in the link.</span></span>
+        </a>
+        <div class="header-actions">
+          <details class="feedback" id="feedback">
+            <summary aria-label="Feedback: report a bug or request a feature">Feedback</summary>
+            <div class="feedback-menu">
+              <a id="fb-bug" href="https://github.com/lance6x5/secure-share/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a bug</a>
+              <a id="fb-feature" href="https://github.com/lance6x5/secure-share/issues/new?template=feature_request.yml" target="_blank" rel="noopener">Request a feature</a>
+              <p class="feedback-note">Opens GitHub — a free GitHub account is required. Don't include personal data.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#/">Seal</a></li>
+          <li><a href="#/open">Open</a></li>
+          <li><a href="#/tools">Tools</a></li>
+          <li><a href="#/how-do-i-know">How do I know?</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <noscript>
+        <section class="card">
+          <h1>Sealed needs JavaScript</h1>
+          <p>Encryption happens in your browser, so Sealed can't work with JavaScript turned off.</p>
+        </section>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <p>Sealed encrypts in your browser: no server, no analytics, no cookies. <a href="#/how-do-i-know" id="net-badge" class="net-badge">0 outside requests</a></p>
+      <p>Sealed <span id="app-version">v%APP_VERSION%</span> · <a href="https://github.com/lance6x5/secure-share/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/lance6x5/secure-share" target="_blank" rel="noopener">Source</a> · <a href="#/how-do-i-know">How do I know?</a></p>
+      <p class="studio-credit">
+        <img src="/secure-share/silverlight-mark.svg" alt="" width="16" height="16" />
+        <span>A Silverlight DevTech project</span>
+        <span aria-hidden="true">·</span>
+        <span>© 2026 Silverlight DevTech</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/lance6x5/secure-share/blob/main/LICENSE.md">Noncommercial license</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://lance6x5.github.io/">More apps</a>
+      </p>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in Sealed isn't working as expected.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please NEVER paste a real sealed link, password, secret, hash or TOTP secret here. Issues are public. If a link fails to open, make a new test link with dummy text that shows the same problem.
+  - type: input
+    id: view
+    attributes:
+      label: Page / tool
+      description: e.g. open, tools/hash (filled in automatically from the app)
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Seal a test message with ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown in the app footer, e.g. 1.0.0.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / OS
+  - type: textarea
+    id: notes
+    attributes:
+      label: Screenshots / notes
+      description: Make sure screenshots show no real secrets.
