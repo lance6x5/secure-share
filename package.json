@@ -1,7 +1,7 @@
 {
   "name": "secure-share",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Sealed: share passwords and private notes with encrypted links, plus everyday security tools. Everything runs in your browser.",
   "author": "Silverlight DevTech",
@@ -16,5 +16,10 @@
     "vite": "^7.3.8",
     "vite-plugin-pwa": "^1.3.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.7"
+    }
   }
 }
