@@ -76,9 +76,9 @@ function* matchesAt(pw, lower, leet, i) {
   }
   // Keyboard runs: "qwerty", "asdf", "poiu".
   for (const row of KEYBOARD_ROWS) {
-    for (const r2 of [row, [...row].reverse().join('')]) {
+    for (const run of [row, [...row].reverse().join('')]) {
       let k = 0;
-      while (i + k < n && r2.includes(lower.slice(i, i + k + 1))) k++;
+      while (i + k < n && run.includes(lower.slice(i, i + k + 1))) k++;
       if (k >= 4) yield { start: i, end: i + k, bits: Math.log2(47) + Math.log2(k) + 1, kind: 'keyboard', token: pw.slice(i, i + k) };
     }
   }

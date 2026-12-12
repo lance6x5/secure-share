@@ -22,6 +22,7 @@ _Repository: `secure-share`_
   2. **Password:** the key is derived with **PBKDF2-HMAC-SHA-256, 600,000 iterations, random 16-byte salt**; share the password separately. (Argon2 would be stronger but isn't part of Web Crypto, and Sealed loads no outside crypto code.)
 - The ciphertext lives entirely in the link (raw-DEFLATE compressed when that helps, then Base64URL). The link length is shown, with warnings when it gets long enough for apps to cut it off.
 - Optional **"Expires after"** time (1 hour to 30 days), stored inside the encrypted message and enforced when the link is opened. It is **advisory**, and the app says so.
+- The sealed envelope explains the link: the address (the only part a server sees), the key (key mode) and the encrypted contents. **Copy with a note** adds a short explanation for the recipient (never the password).
 - **Open** view: paste a link, or just open it. It is decrypted on the device after a click, the fragment is removed from the address bar, text is shown as plain text only, and files are offered as downloads.
 
 **What it can't do, stated in the app:** without a server, links can't self-destruct, be revoked or be counted. Anyone with the full link (and the password, in password mode) can read the message, now or later.
@@ -87,6 +88,7 @@ Regenerate the wordlist module with `node scripts/make-wordlist.mjs eff_large_wo
 - `tests/hash.test.js`: SHA-1/256/384/512 against NIST FIPS 180 vectors (empty, "abc", 448- and 896-bit messages, one million "a").
 - `tests/totp.test.js`: RFC 4226 HOTP and RFC 6238 TOTP vectors (SHA-1/256/512), RFC 4648 Base32 vectors, `otpauth://` parsing.
 - `tests/password.test.js`: unbiased `randomInt`, entropy maths checked against brute-force enumeration, generators, strength estimates.
+- `tests/envelope.test.js`: link anatomy (address, key and sealed contents for key and password links), the "Copy with a note" text (never contains the password), and the bundled fonts (listed with SHA-256 in THIRD-PARTY-NOTICES.md, declared with `font-display: swap`).
 - `tests/misc.test.js`: RFC 4648 Base64 vectors, encode tool, UUIDs, feedback URLs, settings import/export, CSP rules, no network calls in the source, index.html footer and meta tags.
 
 ## Deploy (GitHub Pages)
@@ -102,13 +104,16 @@ Regenerate the wordlist module with `node scripts/make-wordlist.mjs eff_large_wo
 ```
 index.html            App shell: header, nav, Feedback menu, footer (static, so it shows without JS)
 src/main.js           Entry: Install button, network monitor, hash router (recognises #v1. links)
+src/icons.js          Inline SVG icon set
+src/seal-art.js       The wax seal, postmarks and "return to sender" stamp (SVG, built with DOM calls)
 src/lib/seal.js       Link format, AES-GCM, PBKDF2
-src/lib/              bytes, compress, hash, password, strength, totp, encode, uuid, prefs, netmon, route
+src/lib/              bytes, compress, hash, password, strength, totp, encode, uuid, prefs, netmon, route,
+                      anatomy (the parts of a link), note ("Copy with a note" text)
 src/views/            create, open, tools hub + one module per tool, privacy (How do I know?)
 src/data/             EFF large wordlist (generated), common-password list
 src/csp.js            Production Content-Security-Policy
 scripts/              check-dist (post-build), make-wordlist, make-icons
-public/               Logo, favicon, PWA icons, studio mark
+public/               Logo, favicon, PWA icons, studio mark, fonts/ (Gelasio, Be Vietnam Pro; OFL 1.1)
 ```
 
 ## Feedback & issues
@@ -135,7 +140,7 @@ Sealed is **source-available**, not open source in the OSI sense. It is licensed
 - **Commercial use needs a separate license:** this includes selling it, hosting it as a paid service, or using it inside a business product. Commercial licenses are available from Silverlight DevTech; to ask, open a [GitHub issue on this repo](https://github.com/lance6x5/secure-share/issues).
 - **Redistribution:** anyone who shares a copy must keep [LICENSE.md](LICENSE.md) and its `Required Notice:` line.
 
-Third-party components keep their own licenses: the EFF large wordlist is CC BY 3.0 US (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)); build tools (Vite, vite-plugin-pwa/Workbox, Vitest) are MIT.
+Third-party components keep their own licenses: the bundled Gelasio and Be Vietnam Pro fonts are SIL OFL 1.1, the EFF large wordlist is CC BY 3.0 US (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)); build tools (Vite, vite-plugin-pwa/Workbox, Vitest) are MIT.
 
 ## Trademarks
 

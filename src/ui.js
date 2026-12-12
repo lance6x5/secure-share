@@ -3,6 +3,8 @@
  * (textContent / value), never as HTML.
  */
 
+import { icon } from './icons.js';
+
 export const $ = (sel, root = document) => root.querySelector(sel);
 
 /**
@@ -68,8 +70,29 @@ export async function copyText(text, what = 'Copied') {
 }
 
 /** A button that copies the current value of `getText()`. */
-export const copyButton = (getText, label = 'Copy', what = 'Copied') =>
-  h('button', { type: 'button', class: 'btn', onclick: () => copyText(getText(), what) }, label);
+export function copyButton(getText, label = 'Copy', what = 'Copied', { primary = false, iconName = 'copy' } = {}) {
+  // After a successful copy the button itself says "Copied" with a tick for a moment.
+  const text = h('span', {}, label);
+  const btn = h('button', { type: 'button', class: primary ? 'btn btn-primary' : 'btn' }, iconName ? icon(iconName) : null, text);
+  let timer;
+  btn.addEventListener('click', async () => {
+    if (!(await copyText(getText(), what))) return;
+    clearTimeout(timer);
+    btn.classList.add('done');
+    const svg = btn.querySelector('svg');
+    if (svg) svg.replaceWith(icon('check'));
+    else btn.prepend(icon('check'));
+    text.textContent = 'Copied';
+    timer = setTimeout(() => {
+      btn.classList.remove('done');
+      const tick = btn.querySelector('svg');
+      if (iconName) tick?.replaceWith(icon(iconName));
+      else tick?.remove();
+      text.textContent = label;
+    }, 1800);
+  });
+  return btn;
+}
 
 /** Save bytes as a download. The blob is typed as octet-stream so the browser never renders it in our origin. */
 export function saveBytes(bytes, fileName, type = 'application/octet-stream') {

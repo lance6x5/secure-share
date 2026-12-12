@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Changed
+- **A new look: airmail and the wax seal.** Cream envelope paper, airmail blue and signal red, with Gelasio for headings and Be Vietnam Pro for everything else (both bundled with the app, so nothing loads from the internet). The dark theme is the night post office: navy with cream. New deep red wax-seal logo and app icons.
+- **Sealing feels like sealing.** You write on a letter sheet; pressing Seal folds it into an envelope with the red and blue airmail border and presses a wax seal onto it. Postmarks on the envelope show when it was sealed and when it expires (or that no expiry is set).
+- **Opening breaks the seal.** A link you receive arrives as a sealed envelope that says whether it needs a password. "Break the seal and read" decrypts it on your device and the seal splits open. Expired messages get a "Return to sender" stamp instead of opening.
+- Problems are now shown right under the field they belong to (empty message, missing file, file too large, missing or wrong password, a damaged pasted link) and read out by screen readers, instead of appearing below the Seal button.
+- After sealing, the form steps aside so the link and its actions are the only thing on screen. "Edit message" brings your text back to change it; "Seal another" starts fresh.
+- Copy buttons now confirm on the button itself with a tick and "Copied", as well as the notice at the bottom of the screen.
+- "What a Sealed link can and can't do" now sits beside the letter on wide screens, so the limits are visible while you write.
+- Every button and link is at least 44 pixels tall for easier tapping; reduced-motion settings skip the seal and stamp animations.
+
+### Added
+- **What's in this link:** the envelope shows your link split into its parts: the address (the only part a server ever sees), the key (in key mode: anyone with the whole link can read the message), and the sealed contents, with a plain note that everything after the `#` stays in the browser.
+- **Copy with a note:** copies the link with a short, friendly explanation for the recipient: that it opens in their browser, that a password is coming separately (never the password itself), and when it expires.
+- **Faster sealing:** press Ctrl + Enter (⌘ + Enter on a Mac) to seal from anywhere in the letter, and drop a file anywhere on the letter to seal it.
+
+### Removed
+- A leftover tool-settings entry in `.gitignore` and a variable name in the strength checker that tripped the repository's naming check (tooling only, no change in behaviour).
+
 ## [1.0.1] - 2026-12-02
 
 ### Security
@@ -34,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Licensed under the PolyForm Noncommercial License 1.0.0 from the first release.
 
-[Unreleased]: https://github.com/lance6x5/secure-share/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/lance6x5/secure-share/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lance6x5/secure-share/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/lance6x5/secure-share/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lance6x5/secure-share/releases/tag/v1.0.0

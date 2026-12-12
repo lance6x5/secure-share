@@ -50,7 +50,7 @@ const notFound = {
   title: 'Not found · Sealed',
   view: {
     render(root) {
-      root.append(h('section', { class: 'card' },
+      root.append(h('section', { class: 'sheet' },
         h('h1', {}, 'Page not found'),
         h('p', {}, 'That address doesn’t match anything in Sealed. If someone sent you a sealed link, make sure you copied all of it.'),
         h('p', {}, h('a', { href: '#/' }, 'Seal a message'), ' · ', h('a', { href: '#/open' }, 'Open a link'))));
@@ -84,6 +84,7 @@ function route() {
 
   if (typeof cleanup === 'function') cleanup();
   main.replaceChildren();
+  main.classList.toggle('wide', path === '/');
   cleanup = r.view.render(main, ctx) ?? null;
   document.title = r.title;
 

@@ -58,7 +58,7 @@ async function render(svgFile, size, outFile, { pad = 0, bg = null } = {}) {
 await render('logo-mark.svg', 192, 'icon-192.png');
 await render('logo-mark.svg', 512, 'icon-512.png');
 await render('icon-maskable.svg', 512, 'icon-maskable-512.png');
-await render('logo-mark.svg', 180, 'apple-touch-icon.png', { pad: 14, bg: '#f7efd9' });
+await render('logo-mark.svg', 180, 'apple-touch-icon.png', { pad: 14, bg: '#f2e8d3' });
 
 ws.close();
 chrome.kill();

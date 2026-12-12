@@ -86,11 +86,11 @@ export function render(root) {
   });
 
   root.append(
-    h('section', { class: 'card prose', 'aria-labelledby': 'hdik-h' },
+    h('section', { class: 'sheet prose', 'aria-labelledby': 'hdik-h' },
       h('h1', { id: 'hdik-h' }, 'How do I know my secrets stay private?'),
       h('p', { class: 'lede' }, 'Short answer: Sealed has no server to send anything to, the key travels in the part of the link browsers never send, and a security policy stops this page from talking to any other website. You can check all three yourself.')),
 
-    h('section', { class: 'card prose', 'aria-labelledby': 'what-h' },
+    h('section', { class: 'sheet prose', 'aria-labelledby': 'what-h' },
       h('h2', { id: 'what-h' }, 'What happens when you seal a message'),
       h('ol', {},
         h('li', {}, 'Your browser creates a random ', h('strong', {}, '256-bit key'), ' (or derives one from your password) using Web Crypto, the encryption built into the browser. Sealed uses no third-party crypto code.'),
@@ -98,7 +98,7 @@ export function render(root) {
         h('li', {}, 'The encrypted message, and in key mode the key, are written after the ', h('code', {}, '#'), ' in the link. That part, the ', h('em', {}, 'fragment'), ', stays in the browser: it is never included in requests to GitHub Pages or anyone else, and never appears in the Referer header.'),
         h('li', {}, 'When someone opens the link, the same thing happens in reverse on their device.'))),
 
-    h('section', { class: 'card', 'aria-labelledby': 'live-h' },
+    h('section', { class: 'sheet', 'aria-labelledby': 'live-h' },
       h('h2', { id: 'live-h' }, 'Live check for this tab'),
       h('dl', { class: 'stats' },
         h('div', {}, h('dt', {}, 'Requests made by this tab'), total),
@@ -107,14 +107,14 @@ export function render(root) {
         h('div', {}, h('dt', {}, 'Requests carrying a # fragment'), withHash)),
       verdict, list, online, sw),
 
-    h('section', { class: 'card prose', 'aria-labelledby': 'check-h' },
+    h('section', { class: 'sheet prose', 'aria-labelledby': 'check-h' },
       h('h2', { id: 'check-h' }, 'Check it yourself'),
       h('ol', {},
         h('li', {}, h('strong', {}, 'Watch the network. '), 'Open your browser’s developer tools (F12, or ⌥⌘I on a Mac), choose the Network tab, then seal or open a message. You’ll see Sealed’s own files load from ', h('code', {}, 'lance6x5.github.io'), ' and nothing sent when you seal or open.'),
         h('li', {}, h('strong', {}, 'Go offline. '), 'Load Sealed once, switch on airplane mode, then seal and open a message. It still works, because nothing needs the network.'),
         h('li', {}, h('strong', {}, 'Read the code. '), 'The source is public on ', h('a', { href: REPO_URL }, 'GitHub'), ', and the site is built from it by a public GitHub Actions workflow. The encryption is in ', h('a', { href: `${REPO_URL}/blob/main/src/lib/seal.js` }, h('code', {}, 'src/lib/seal.js')), '.'))),
 
-    h('section', { class: 'card prose', 'aria-labelledby': 'crypto-h' },
+    h('section', { class: 'sheet prose', 'aria-labelledby': 'crypto-h' },
       h('h2', { id: 'crypto-h' }, 'The details'),
       h('ul', {},
         h('li', {}, `Key-in-link mode: a random ${KEY_BYTES * 8}-bit AES-GCM key, created with crypto.getRandomValues.`),
@@ -124,12 +124,12 @@ export function render(root) {
         h('li', {}, 'Decrypted messages are shown as plain text, never as web content, and files are offered as downloads.'),
         h('li', {}, 'Limits: the link length roughly reveals the message length, and anyone who gets the full link (plus the password, in password mode) can read it. Links can’t be revoked or made to self-destruct without a server.'))),
 
-    h('section', { class: 'card prose', 'aria-labelledby': 'csp-h' },
+    h('section', { class: 'sheet prose', 'aria-labelledby': 'csp-h' },
       h('h2', { id: 'csp-h' }, 'The lock on the door: Content-Security-Policy'),
       h('p', {}, 'This page carries a Content-Security-Policy that your browser enforces. Its ', h('code', {}, "connect-src 'self'"), ' rule means the page cannot open a connection to any other website, so even a bug could not send your message anywhere. Scripts and styles may only come from Sealed itself: no CDNs, no analytics, no third-party code. This page’s policy:'),
       h('pre', { class: 'csp' }, csp ? csp.replace(/;\s*/g, ';\n') : 'Not present (this is a development build).')),
 
-    h('section', { class: 'card prose', 'aria-labelledby': 'stored-h' },
+    h('section', { class: 'sheet prose', 'aria-labelledby': 'stored-h' },
       h('h2', { id: 'stored-h' }, 'What Sealed stores on your device'),
       h('p', {}, 'Only your settings (generator choices, default protection and expiry) in this browser’s local storage, and an offline copy of the app. Messages, links, passwords, secrets and hashes are never stored. There are no cookies and no accounts.'),
       h('div', { class: 'row' },
